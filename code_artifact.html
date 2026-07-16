@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>إلى مرام 🌸</title>
+    
+    <!-- خطوط عربية فاخرة وأنثوية تعزز الطابع العاطفي والمرح للمحتوى -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS لسرعة التنسيق وتجاوب التصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #FFF0F5;
+            --soft-purple: #F3E5F5;
+            --gold: #E5A93B;
+            --gold-light: #F9E7B9;
+            --rose-dark: #880E4F;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #FFE4E1 0%, #F3E5F5 50%, #FFF0F5 100%);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        /* حاوية الطول الكامل للهواتف */
+        .app-container {
+            position: relative;
+            width: 100%;
+            height: 100dvh; /* dynamic viewport height للتعامل مع شريط تصفح الجوال */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* خلفية تأثيرات جزيئات السحر (Canvas) */
+        #magicCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* شاشة القفل الفاخرة المبدئية */
+        #lockScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 228, 225, 0.95) 0%, rgba(243, 229, 245, 0.95) 50%, rgba(255, 240, 245, 0.95) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 24px;
+        }
+
+        #lockScreen.unlocked {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1) translateY(-30px);
+        }
+
+        /* شريحة العرض (Slide) */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95) translateY(20px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            box-sizing: border-box;
+        }
+
+        /* الشريحة النشطة */
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        /* الشريحة المغادرة */
+        .slide.leaving {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05) translateY(-30px);
+        }
+
+        /* تصميم بطاقة الزجاج الفاخرة Glassmorphism */
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            border-radius: 36px;
+            box-shadow: 0 20px 50px rgba(229, 169, 59, 0.08), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.4);
+            padding: 28px 20px;
+            width: 100%;
+            max-width: 385px;
+            margin: auto;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير ظهور مخصص لبطاقات الشرائح فقط لكي لا تختفي بطاقة شاشة القفل */
+        .slide .luxury-card {
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+        }
+
+        .slide.active .luxury-card {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* نصوص بخط عربي فاخر */
+        .font-luxury-title {
+            font-family: 'Reem Kufi', serif;
+            color: var(--rose-dark);
+            text-shadow: 0 2px 4px rgba(136, 14, 79, 0.1);
+        }
+
+        .font-luxury-body {
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            font-size: 1.45rem;
+            color: #4A3E4D;
+        }
+
+        /* اقتباس عاطفي مميز في صفحة الذكريات */
+        .quote-container {
+            border-right: 4px solid var(--gold);
+            padding-right: 14px;
+            margin-bottom: 20px;
+            text-align: right;
+            background: rgba(229, 169, 59, 0.05);
+            border-radius: 4px 16px 16px 4px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        /* أزرار فاخرة جداً */
+        .luxury-btn {
+            position: relative;
+            background: linear-gradient(135deg, #D4AF37 0%, #E5A93B 50%, #AA7C11 100%);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            padding: 14px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(229, 169, 59, 0.3),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 85%;
+            max-width: 280px;
+            font-size: 1.05rem;
+            z-index: 20;
+        }
+
+        .luxury-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* تأثير لمعان البريق على الأزرار */
+        .luxury-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 130%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: rotate(30deg);
+            animation: shine 4s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { left: -130%; }
+            20% { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        /* أزرار الخيارات الخاصة (تخطي وقراءة) */
+        .btn-skip {
+            background: transparent;
+            color: #880e4f;
+            border: 1.5px solid rgba(136, 14, 79, 0.3);
+            box-shadow: none;
+        }
+        .btn-skip:active {
+            background: rgba(136, 14, 79, 0.05);
+        }
+
+        /* تحريك الكلمات تدريجياً */
+        .fade-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-word.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* نجوم مخصصة لصفحة الدعاء */
+        .star-gold {
+            position: absolute;
+            color: var(--gold);
+            font-size: 14px;
+            pointer-events: none;
+            animation: star-float 4s infinite ease-in-out;
+        }
+
+        @keyframes star-float {
+            0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.3; }
+            50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+        }
+
+        /* مؤشر الانتقال السريع في الأسفل */
+        .progress-dots {
+            position: absolute;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 90%;
+            gap: 5px;
+            z-index: 99;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+        }
+
+        .progress-dots.unlocked-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(136, 14, 79, 0.12);
+            transition: all 0.5s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            width: 16px;
+            border-radius: 10px;
+        }
+
+        /* فراشات زينة ثلاثية الأبعاد خفيفة */
+        .butterfly-deco {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .butterfly-deco svg {
+            fill: #f06292;
+            filter: drop-shadow(0 2px 5px rgba(240,98,146,0.5));
+            animation: flap 0.3s infinite alternate;
+        }
+
+        @keyframes flap {
+            0% { transform: scaleX(1); }
+            100% { transform: scaleX(0.3); }
+        }
+
+        /* تحريك الأرقام للعد التنازلي */
+        .countdown-num-animate {
+            animation: pop-num 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pop-num {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.4); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* حركة الاهتزاز عند كتابة كلمة مرور خاطئة */
+        .shake-animation {
+            animation: shake-card 0.5s ease-in-out;
+        }
+
+        @keyframes shake-card {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- لوحة السحر والجزيئات الخلفية الطائرة -->
+    <canvas id="magicCanvas"></canvas>
+
+    <!-- شاشة القفل الفاخرة للخصوصية والسرية -->
+    <div id="lockScreen">
+        <div class="luxury-card flex flex-col items-center justify-center p-8 max-w-[360px]" id="lockCard">
+            <!-- رمز قفل فاخر ومضيء يتبدل إيموجيه الطريف مع كثرة الأخطاء -->
+            <div class="text-6xl mb-6 animate-pulse select-none transition-transform duration-300" id="lockIcon" style="animation-duration: 2.5s;">🔒</div>
+            <h2 class="font-luxury-title text-3xl font-bold text-center mb-4">مساحة خاصة جداً 🌹</h2>
+            <p class="font-luxury-body text-lg text-slate-500 text-center mb-6 leading-relaxed">
+                هذه الهدية الرقمية مغلقة بالحب والأمان.<br>رجاءً أدخلي كلمة السر الخاصة بكِ للعبور.
+            </p>
+            
+            <!-- حقل الإدخال الراقي لكلمة السر -->
+            <input type="text" id="passwordField" placeholder="اكتبي كلمة السر هنا..." 
+                   class="w-full px-5 py-4 mb-5 text-center text-xl font-semibold border-2 border-pink-200 focus:border-amber-400 focus:ring-0 rounded-2xl outline-none bg-white/70 backdrop-blur-md text-pink-900 placeholder-pink-300 transition-all duration-300"
+                   onkeydown="checkEnterKey(event)" autocomplete="off" autoconcomplete="off">
+            
+            <!-- زر فتح القفل -->
+            <button class="luxury-btn w-full" onclick="validatePassword()">
+                <span>افتحي الهدية 🗝️</span>
+            </button>
+            
+            <!-- تنبيه الخطأ الطريف المتغير تدريجياً ليدلّ مرام بفكاهة كاملة -->
+            <p id="errorMessage" class="text-red-500 font-bold text-sm mt-4 opacity-0 transition-opacity duration-300 select-none text-center px-2 leading-relaxed">كلمة السر غير صحيحة، حاولي مجدداً يا متلهة 🌸</p>
+        </div>
+    </div>
+
+    <!-- حاوية التطبيق الرئيسية -->
+    <div class="app-container" id="app">
+
+        <!-- الشريحة 1: صفحة السؤال المشوق والتحول للقمر التفاعلية بالكامل -->
+        <section class="slide active" id="slide-1">
+            <div class="luxury-card flex flex-col items-center justify-center min-h-[380px]" id="slide-1-card">
+                <!-- السؤال التمهيدي مع إيموجي القلب الأبيض المطلوب 🤍 -->
+                <div id="intro-question" class="transition-all duration-700 ease-in-out w-full flex flex-col items-center">
+                    <div class="text-6xl mb-6 animate-bounce" style="animation-duration: 3s;">🤍</div>
+                    <h1 class="font-luxury-title text-3.5xl font-bold mb-8 tracking-wide text-center leading-relaxed">تحبي تعرفي أنتِ شنوّا؟ 🤔🤍</h1>
+                    <button class="luxury-btn" onclick="revealMoon()">
+                        <span>نعم 🌹</span>
+                    </button>
+                </div>
+                <!-- كشف القمر الفاخر والعميل جداً 🌕 (إيموجي عملاق متوهج) -->
+                <div id="intro-moon-reveal" class="hidden opacity-0 scale-95 transition-all duration-1000 ease-in-out flex flex-col items-center w-full">
+                    <div class="text-8xl mb-6 drop-shadow-[0_0_35px_rgba(253,224,71,0.9)] animate-pulse flex items-center justify-center select-none" style="animation-duration: 3s; font-size: 8rem; line-height: 1;">
+                        🌕
+                    </div>
+                    <h2 class="font-luxury-title text-4xl font-bold mb-8 text-amber-600 text-center">أنتِ هي القمر 🌙🌹</h2>
+                    <button class="luxury-btn" onclick="nextSlide()">
+                        <span>ابدئي الرحلة 🌸</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- الشريحة 2: المدخل السحري والترحيب لمرام -->
+        <section class="slide" id="slide-2">
+            <div class="luxury-card flex flex-col items-center justify-center min-h-[350px]">
+                <div class="text-6xl mb-6 animate-pulse" style="animation-duration: 3s;">💖</div>
+                <h1 class="font-luxury-title text-4xl font-bold mb-4 tracking-wide">إلى أجمل إنسانة...</h1>
+                <h2 class="font-luxury-title text-5xl font-bold text-pink-600 mb-8" style="font-family: 'Amiri';">مرام <span class="inline-block animate-pulse">🌸</span></h2>
+                <button class="luxury-btn mt-4" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 3: الترحيب والهدية -->
+        <section class="slide" id="slide-3">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">مرحبًا يا مرام 🤍</h2>
+                <div class="font-luxury-body text-2xl my-8 leading-relaxed text-slate-700" id="text-fade-s3">
+                    هذه ليست مجرد هدية...<br>
+                    بل كلمات خرجت من القلب،<br>
+                    أتمنى أن ترسم على وجهك ابتسامة جميلة.
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 4: التميز والحديث -->
+        <section class="slide" id="slide-4">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">أنتِ مميزة جدًا</h2>
+                <div class="font-luxury-body text-2.5xl my-8 leading-relaxed text-slate-700 text-right pr-4" id="word-by-word-s4">
+                    <!-- ستضاف الكلمات تدريجياً عبر JS -->
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 5: اللطف والتمسك منذ اليوم الأول -->
+        <section class="slide" id="slide-5">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">من أول يوم عرفتك فيه 🌹</h2>
+                <div class="font-luxury-body text-[1.4rem] my-4 leading-relaxed text-slate-700 text-right pr-2" id="text-fade-s5">
+                    أنتِ من ألطف وأجمل الأشخاص الذين عرفتهم،<br>
+                    ومنذ أن حطّ طيفكِ في عالمي، لا تلتفت عيني لفتيات أخرى سِواكِ.<br>
+                    أريد أن أخبركِ أنني أحترمكِ بشدة، وأخاف الله فيكِ وفي قلبي الصادق تجاهكِ.
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 6: ذكريات (الجزء الأول - العيون الحائرة ونبض اللقاء الأول) -->
+        <section class="slide" id="slide-6">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-bold mb-4">ذكريات حُفرت في الوجدان 🤍</h2>
+                
+                <div class="quote-container">
+                    <p class="font-luxury-body text-[1.12rem] italic text-pink-900 leading-snug">
+                        "أحياناً أعتقد أنكِ لا تفهمين كم أحبكِ.. لأنكِ لو تعرفين الطريقة التي أحبكِ بها، لما تركتني للحظة واحدة."
+                    </p>
+                </div>
+
+                <div class="font-luxury-body text-[1.2rem] text-slate-700 text-right overflow-y-auto max-h-[220px] px-2 border-b border-pink-100 mb-4 pb-2">
+                    نحن الآن نعرف بعضنا منذ سنتين ونصف.. لم أنسَ يوماً ذاك اليوم الذي تعاهدنا فيه على الصداقة؛ يوم 20 أبريل 2024. منذ ذلك اليوم تغيرت حياتي كلياً. بل من قبل أن نتحدث أصلاً، وأنا أطمح وأسعى ليكون لي مكان في حياتكِ، ونجحتُ في ذلك وصرنا صديقين نتحدث كل يوم، وتشاركينني أسراركِ ونمرح بالساعات كأن العالم لا يوجد فيه سوانا.. كان ذلك أفضل عام في حياتي كلها.<br><br>
+                    أتتذكرين كيف كنتُ أنظر إليكِ من الأعلى وأنتِ في القاعة (التوهية) التي تدرسين فيها؟ تلك اللحظات الدافئة حين كنا نلتقي بالعيون ونبدأ بالضحك العفوي المشترك.. هل كانت صدفة؟ لم تكن هناك فتحة سهلة يمكننا النظر منها، كان مجرد النظر من تلك النافذة صعباً جداً عليّ، وكان عليّ في كل مرة أن أستجمع كل قواي وأتشجع بكل جوارحي فقط لأستطيع النظر والتطلع إليكِ.<br><br>
+                    إلى اليوم.. نعم إلى اليوم لم أعتد التحدث معكِ دون أن يرتجف قلبي؛ كلما وصلتني رسالة منكِ، أشعر بذاك الخوف اللذيذ ويبدأ قلبي ينبض بسرعة جنونية كأنه سيخرج من صدري.
+                </div>
+
+                <div class="flex flex-col items-center gap-3 w-full">
+                    <button class="luxury-btn" onclick="nextSlide()">
+                        <span>أريد إكمال القراءة.. 🕊️</span>
+                    </button>
+                    <button class="luxury-btn btn-skip" onclick="goToSlide(7)">
+                        <span>إن كنتِ مللتِ.. تخطي 💔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- الشريحة 7: ذكريات (الجزء الثاني - الهروب اللطيف والعهد الصادق) -->
+        <section class="slide" id="slide-7">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-bold mb-4">وفاءٌ رغم الغياب 🕯️</h2>
+                
+                <div class="font-luxury-body text-[1.2rem] text-slate-700 text-right overflow-y-auto max-h-[290px] px-2 mb-4 pb-2">
+                    وهل تتذكرين كيف كنتِ تهربين مني كلما جئتُ إليكِ؟ كيف كنتُ أبحث عنكِ بشغف طفولي وأنتِ تفرّين ضاحكة تارة هنا وتارة هناك، وكيف كنتُ أبتكر الطرق لأرسل لكِ الهدايا الجميلة بهاتف الصباح وأحضر لكِ الحلوى المفضلة لديكِ.. تلك الذكريات مستحيل أن أنساها ما حييت.<br><br>
+                    ولكن.. حدثت التغييرات، وقررتِ فجأة ألا تتحدثي معي مجدداً. كان ذلك أصعب ما مررتُ به، ورغم ذلك لم أنسَكِ يوماً واحداً.. ظللتُ أسعى خفية لأرسل لكِ الفرح والابتسامة، وكنتُ أدعو الله في كل صلاة، ليلاً ونهاراً، أن يجمعني بكِ في الحلال.. بالرغم من أنكِ طلبتِ مني الابتعاد والنسيان للابد، بقيتُ متمسكاً بكِ لأنني أرى فيكِ ما لم يره أحد غيري.. أنتِ لستِ مجرد فتاة، أنا مستعد لأفتديكِ بحياتي لتبقي بخير وسعيدة، فأنا أحبكِ أكثر من نفسي بكثير.<br><br>
+                    وبالرغم من أنكِ تعرفتِ على أولاد آخرين ودخلتِ في علاقة، وكنتُ أشاهد ذلك وأموت وجعاً واحتراقاً في كل ثانية.. بقيتُ متمسكاً بالدعاء والانتظار لتعودي إليّ، وهذه المرة في "الحلال". وأعدكِ عهداً أمام الله أن تكون حياتي القادمة كلها سعياً متواصلاً لإسعادكِ، وأن أكون أعظم سند وأمان لكِ، وأدللكِ كما لم يفعل أحد من قبل.<br><br>
+                    أنا وأنتِ لسنا صدفة عابرة.. نحن توأمان يعرفان بعضهما جيداً. أعلم أن هذه الفترة هي مجرد فترة تجارب وصعاب في حياتكِ وستملين منها، وأعلم أن جفاءكِ هو فترة اختبار لي لأعرف مدى تعلقي وصدق قلبي.. ومنذ أكثر من عامين، ما زلتُ نفس الشخص الذي يهمس باسمكِ في نبضات قلبه، وأفخر بهذا الإدمان الطاهر.. وسيأتي اليوم الذي أثبت لكِ فيه عمق حبي الطاهر.<br><br>
+                    أنتِ دائماً الأفضل في عالمي.. 🌸
+                </div>
+
+                <button class="luxury-btn" onclick="nextSlide()">
+                    <span>أكملي الرحلة 💖</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 8: حلم رفيقة الدرب -->
+        <section class="slide" id="slide-8">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">رفيقة دربي 💍</h2>
+                <div class="font-luxury-body text-[1.4rem] my-4 leading-relaxed text-slate-700 text-right pr-2" id="text-fade-s8">
+                    من قبل حتى أن أتعرف عليكِ، كنتُ دائمًا أحلم بكِ...<br>
+                    أن أراكِ رفيقة دربي وقرّة عيني وشريكة عمري.<br>
+                    حلمي الأكبر هو أن أجعل حياتي كلها في خدمتكِ وإسعادكِ، وأن أكون سندكِ الآمن دائمًا.
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 9: السعي لإسعادها حتى في الزعل واللمسة الليلية -->
+        <section class="slide" id="slide-9">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3.5xl font-semibold mb-6">أفكر بكِ دائمًا 💭</h2>
+                <div class="font-luxury-body text-[1.28rem] my-4 leading-relaxed text-slate-700 text-right pr-2 overflow-y-auto max-h-[300px]" id="text-fade-s9">
+                    حتى عندما تكونين غاضبة مني أو بعيدة عني، لا يهدأ بالي.. أظل أفكر كيف يمكنني أن أسعدكِ وأرضيكِ.<br><br>
+                    أسرح دائماً متسائلاً: كيف أرسل إليكِ هدية رقيقة، ترسم الابتسامة على وجهكِ وتلامس قلبكِ اللطيف.. <br><br>
+                    <span class="text-pink-800 font-semibold block bg-pink-50/60 p-3 rounded-2xl border border-pink-100">
+                        ومثلاً هذه الهدية التي تتأملينها بين يديكِ الآن، أنا أسهر على إعدادها وتنسيق كلماتها لكِ والساعة تشير إلى <span class="text-amber-600 font-bold">الثالثة صباحاً 🕰️</span>، بينما ينام العالم كله، وأنا وحدي أبحث في هدوء الليل عن أي طريقة تسعد قلبكِ الحبيب.
+                    </span>
+                </div>
+                <button class="luxury-btn mt-4" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 10: أمنية الدراسة -->
+        <section class="slide" id="slide-10">
+            <div class="luxury-card">
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">دراستك ومستقبلك 📚</h2>
+                <div class="font-luxury-body text-2xl my-8 leading-relaxed text-slate-700 text-right pr-4" id="text-fade-s10">
+                    أتمنى أن يوفقكِ الله في دراستك،<br>
+                    وأن يكون النجاح رفيقكِ دائمًا،<br>
+                    وأن تحققي أعلى الدرجات والمنازل،<br>
+                    وتفخري دائمًا بكل ما تنجزينه.
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 11: دعاء خاص وصادق من القلب -->
+        <section class="slide" id="slide-11">
+            <div class="luxury-card relative overflow-visible">
+                <!-- نجوم ذهبية حول الكارد -->
+                <div class="star-gold" style="top: -20px; left: 10px;">✦</div>
+                <div class="star-gold" style="top: 20px; right: -15px; animation-delay: 1s;">✦</div>
+                <div class="star-gold" style="bottom: -10px; right: 20px; animation-delay: 2s;">✦</div>
+                
+                <h2 class="font-luxury-title text-3xl font-semibold mb-6">دعاء من القلب 🌹</h2>
+                <div class="font-luxury-body text-xl my-6 leading-relaxed text-slate-700 text-right px-2 overflow-y-auto max-h-[280px]" id="text-fade-s11">
+                    أسأل الله العظيم أن يحفظكِ بحفظه الواسع،<br>
+                    وأن يرزقكِ طمأنينة وسعادة لا تزول،<br>
+                    ويشرح صدركِ، وييسر لكِ كل عسير،<br>
+                    ويحقق لكِ أمنياتكِ التي تمنيتها،<br>
+                    ويكتب لكِ الخير والبركة أينما حللتِ،<br>
+                    ويجعلكِ من السعداء والناجحين في الدارين.
+                </div>
+                <button class="luxury-btn mt-4" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 12: الأمنية الحقيقية وسعادة مرام -->
+        <section class="slide" id="slide-12">
+            <div class="luxury-card flex flex-col justify-between items-center min-h-[300px]">
+                <div class="w-full">
+                    <div id="wish-phase-1" class="font-luxury-body text-3xl text-center py-12 text-pink-700 opacity-0 transition-opacity duration-1000">
+                        تبقى الأمنية الأجمل...
+                    </div>
+                    <div id="wish-phase-2" class="font-luxury-body text-2.5xl font-bold text-center py-6 text-pink-800 opacity-0 transition-all duration-1000 transform scale-90">
+                        أن تكوني سعيدة دائمًا،<br>
+                        وأن أكون أنا سببًا في هذه السعادة. 🤍
+                    </div>
+                </div>
+                <button class="luxury-btn mt-6 opacity-0 transition-opacity duration-500" id="btn-slide-12" onclick="nextSlide()">
+                    <span>التالي</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 13: التشويق والعد التنازلي التفاعلي (أحبكِ) -->
+        <section class="slide" id="slide-13">
+            <div class="luxury-card flex flex-col justify-between items-center min-h-[360px] relative">
+                <!-- الرسالة الأولية قبل العد التنازلي -->
+                <div id="countdown-intro" class="w-full text-right">
+                    <h2 class="font-luxury-title text-3xl font-semibold mb-6 text-center">مهما حصل... 🌹</h2>
+                    <p class="font-luxury-body text-xl my-4 text-slate-700 leading-relaxed pr-2">
+                        تذكري أنكِ الأفضل وأنكِ أروع شخص في العالم..<br>
+                        وأهم شيء تذكري بأنني سوف أظل دائمًا...
+                    </p>
+                </div>
+
+                <!-- النقاط الثلاث التي تظهر نبضاً بعد الضغط -->
+                <div id="countdown-dots" class="hidden text-7xl text-pink-600 tracking-widest font-bold my-auto animate-pulse">
+                    ...
+                </div>
+
+                <!-- الأرقام الكبيرة المتحركة للعد التنازلي -->
+                <div id="countdown-numbers" class="hidden text-9xl font-bold text-amber-500 font-luxury-title my-auto">
+                    3
+                </div>
+
+                <!-- الرسالة النهائية السحرية المنبثقة -->
+                <div id="love-final-reveal" class="hidden text-7xl font-bold font-luxury-title text-pink-600 tracking-wide my-auto animate-bounce">
+                    أحبكِ 💖
+                </div>
+
+                <!-- زر الإطلاق للبدء بالتشويق والعد التنازلي -->
+                <button id="btn-start-countdown" class="luxury-btn mt-6" onclick="startDynamicCountdown()">
+                    <span>أكملي... 🌹</span>
+                </button>
+
+                <!-- زر الانتقال النهائي للختام يظهر بعد كلمة أحبكِ -->
+                <button id="btn-countdown-next" class="luxury-btn mt-6 hidden" onclick="nextSlide()">
+                    <span>التالي 💖</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 14: الدعابة والقهوة بالملح -->
+        <section class="slide" id="slide-14">
+            <div class="luxury-card flex flex-col justify-between items-center min-h-[350px]">
+                <div class="text-6xl mb-6 animate-pulse select-none">☕😉</div>
+                <h2 class="font-luxury-title text-3.5xl font-bold mb-4 tracking-wide text-pink-800 text-center">
+                    وعدتيني انك تشربيني قهوة بالملح ☕🙂
+                </h2>
+                <div class="font-luxury-body text-3xl text-center text-slate-700 my-4" id="text-fade-s14">
+                    سوف اشربها بالسيف عليك 😎🤍
+                </div>
+                <button class="luxury-btn mt-6" onclick="nextSlide()">
+                    <span>التالي 🌸</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشريحة 15 والأخيرة: شكراً لأنك موجودة -->
+        <section class="slide" id="slide-15">
+            <div class="luxury-card overflow-y-auto max-h-[85vh]">
+                <h2 class="font-luxury-title text-3xl font-bold mb-4">شكرًا لأنك موجودة 🌸</h2>
+                <div class="font-luxury-body text-[1.25rem] my-4 text-slate-700 text-right leading-relaxed pr-2" id="text-fade-s15">
+                    أسأل الله أن يحفظكِ ويرعاكِ أينما كنتِ،<br>
+                    وأن يجعل كل أيامكِ المقبلة مليئة بالفرح والراحة،<br>
+                    وأن يرزقكِ النجاح في كل درب تسلكينه،<br>
+                    ويديم على ثغركِ الجميل هذه الابتسامة المشرقة.<br><br>
+                    <span class="text-pink-700 font-bold block text-center text-2xl">دمتِ بخير دائمًا يا مرام 🤍</span>
+                </div>
+                <button class="luxury-btn mt-4" onclick="restartExperience()">
+                    <span>إعادة مشاهدة الهدية</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- مؤشر التقدم السفلي (يظهر فقط عند فك القفل) -->
+        <div class="progress-dots" id="dotsContainer"></div>
+
+    </div>
+
+    <!-- كود التشغيل والحركات التفاعلية والمؤثرات البصرية -->
+    <script>
+        let currentSlideIdx = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        let slideTransitioning = false;
+        let isAppUnlocked = false; // حالة قفل التطبيق الإفتراضية
+        let errorCount = 0; // تتبع عدد مرات كتابة الرمز خاطئاً
+
+        // قائمة رسائل الأخطاء الكوميدية والمتدرجة بدقة
+        const progressiveErrors = [
+            "كلمة السر غير صحيحة، حاولي مجدداً يا متلهة 🌸",
+            "ترا كلمة السر تخصك أنتِ بالذات يا متلهة 🧐🎈",
+            "زايد متلهة تبقى متلهة 😒💦",
+            "كيف لا تعرفين كلمة سر بسيطة يا متلهة؟ 😐🤷‍♀️",
+            "حاولي يا متلهة راك جلطتيني 🤦‍♂️🥴",
+            "كان تكتباها بالغالط ننتحر 🔪🥵",
+            "واااااااااااك زايد حالك ميؤوس منها ماللخر كلمة السر هيا متلهة 😤😭"
+        ];
+
+        // قائمة الإيموجيات الغريبة المتوافقة مع تزايد الغضب الفكاهي
+        const progressiveEmojis = ["🔒", "🤔", "😒", "😐", "🤦‍♂️", "🔪", "😭"];
+
+        // توليد مؤشرات التقدم
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+            dot.addEventListener('click', () => {
+                if (isAppUnlocked && idx !== currentSlideIdx) {
+                    goToSlide(idx);
+                }
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        // تحديث النقاط النشطة
+        function updateDots() {
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlideIdx) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // التحقق من مفتاح الإدخال Enter لتسهيل الفتح
+        function checkEnterKey(event) {
+            if (event.key === 'Enter') {
+                validatePassword();
+            }
+        }
+
+        // دالة التحقق من كلمة السر والفتح السحري
+        function validatePassword() {
+            const passwordField = document.getElementById('passwordField');
+            const errorMsg = document.getElementById('errorMessage');
+            const lockCard = document.getElementById('lockCard');
+            const lockScreen = document.getElementById('lockScreen');
+            const lockIcon = document.getElementById('lockIcon');
+            const inputVal = passwordField.value.trim();
+
+            if (inputVal === 'متلهة') {
+                // فك قفل التطبيق بنجاح
+                isAppUnlocked = true;
+                errorMsg.style.opacity = '0';
+                
+                // تفجير بريق وقلوب هائل احتفالاً بالدخول
+                triggerLoveExplosion();
+                createSparkleExplosion();
+
+                // وميض ضوئي فخم
+                triggerLightFlash();
+
+                // إخفاء الكارد تدريجياً وإزالة شاشة القفل بالكامل
+                lockScreen.classList.add('unlocked');
+                
+                // إظهار مؤشر التقدم السفلي بسلاسة
+                dotsContainer.classList.add('unlocked-visible');
+
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                }, 1200);
+
+            } else {
+                // كلمة سر خاطئة - زيادة تتبع الأخطاء لتحديث الرسالة والإيموجي
+                errorCount++;
+                
+                // اختيار الرسالة المناسبة بناء على عدد المحاولات الخاطئة
+                const messageIndex = Math.min(errorCount - 1, progressiveErrors.length - 1);
+                errorMsg.innerText = progressiveErrors[messageIndex];
+                
+                // تحديث الإيموجي في الأعلى ليعبر عن الحالة بطرافة
+                lockIcon.innerText = progressiveEmojis[messageIndex];
+                
+                // تفعيل حركة الاهتزاز والتنبيه اللطيف
+                lockCard.classList.add('shake-animation');
+                errorMsg.style.opacity = '1';
+                
+                // وميض أحمر خفيف في الإدخال كدلالة بصرية
+                passwordField.style.borderColor = '#EF4444';
+                
+                setTimeout(() => {
+                    lockCard.classList.remove('shake-animation');
+                }, 500);
+
+                setTimeout(() => {
+                    passwordField.style.borderColor = '#FBCFE8';
+                }, 1500);
+            }
+        }
+
+        // التركيز التلقائي على حقل كلمة السر عند فتح الصفحة لتجربة مستخدم أفضل
+        window.addEventListener('load', () => {
+            const field = document.getElementById('passwordField');
+            if (field) field.focus();
+        });
+
+        // الانتقال للـ Slide التالي
+        function nextSlide() {
+            if (isAppUnlocked && currentSlideIdx < slides.length - 1) {
+                goToSlide(currentSlideIdx + 1);
+            }
+        }
+
+        // الانتقال لـ Slide محدد بحركات ساحرة
+        function goToSlide(targetIdx) {
+            if (!isAppUnlocked || slideTransitioning || targetIdx === currentSlideIdx) return;
+            slideTransitioning = true;
+
+            const currentSlide = slides[currentSlideIdx];
+            const nextSlide = slides[targetIdx];
+
+            // تحريك انفجار الجسيمات السحرية عند الانتقال
+            createSparkleExplosion();
+
+            // فلاش ضوئي خفيف
+            triggerLightFlash();
+
+            currentSlide.classList.add('leaving');
+            currentSlide.classList.remove('active');
+
+            setTimeout(() => {
+                currentSlide.classList.remove('leaving');
+                nextSlide.classList.add('active');
+                currentSlideIdx = targetIdx;
+                updateDots();
+                slideTransitioning = false;
+
+                // تفعيل تأثيرات النصوص الخاصة بالصفحات
+                triggerSlideScripts(targetIdx);
+            }, 800);
+        }
+
+        // كشف شاشة القمر السحرية التفاعلية في الشريحة الأولى
+        function revealMoon() {
+            // تفجير قلوب مبهج جداً للتفاعل
+            triggerLoveExplosion();
+            
+            const questionEl = document.getElementById('intro-question');
+            const revealEl = document.getElementById('intro-moon-reveal');
+            
+            // تلاشي ناعم للسؤال الأول
+            questionEl.style.opacity = '0';
+            questionEl.style.transform = 'scale(0.85)';
+            
+            setTimeout(() => {
+                questionEl.style.display = 'none';
+                revealEl.classList.remove('hidden');
+                
+                // تفعيل التناسق والتأثير البصري
+                void revealEl.offsetWidth;
+                
+                revealEl.style.opacity = '1';
+                revealEl.style.transform = 'scale(1)';
+            }, 600);
+        }
+
+        // إعادة ضبط شاشة البداية لتجهيزها في حال الإعادة
+        function resetIntroMoonReveal() {
+            const questionEl = document.getElementById('intro-question');
+            const revealEl = document.getElementById('intro-moon-reveal');
+            questionEl.style.display = 'flex';
+            questionEl.style.opacity = '1';
+            questionEl.style.transform = 'scale(1)';
+            revealEl.classList.add('hidden');
+            revealEl.style.opacity = '0';
+            revealEl.style.transform = 'scale(0.95)';
+        }
+
+        // إعادة تشغيل الهدية
+        function restartExperience() {
+            resetCountdownScreen();
+            resetIntroMoonReveal();
+            goToSlide(0);
+        }
+
+        // تشغيل النصوص التدريجية لكل شريحة عند تفعيلها
+        function triggerSlideScripts(idx) {
+            // الشريحة 4 (مؤشر فهرس 3): كتابة كلمة بكلمة
+            if (idx === 3) {
+                const textContainer = document.getElementById('word-by-word-s4');
+                textContainer.innerHTML = '';
+                const message = "وجودك جميل... وأخلاقك جميلة... وطريقتك في الحديث جميلة... وأتمنى أن تبقي دائمًا سعيدة.";
+                const words = message.split(' ');
+                
+                words.forEach((word, index) => {
+                    const span = document.createElement('span');
+                    span.innerText = word + ' ';
+                    span.className = 'fade-word';
+                    span.style.transitionDelay = `${index * 180}ms`;
+                    textContainer.appendChild(span);
+                    setTimeout(() => {
+                        span.classList.add('visible');
+                    }, 50);
+                });
+            }
+
+            // الشريحة 12 (مؤشر فهرس 11 - أمنية سعادة مرام)
+            if (idx === 11) {
+                const phase1 = document.getElementById('wish-phase-1');
+                const phase2 = document.getElementById('wish-phase-2');
+                const btn = document.getElementById('btn-slide-12');
+
+                // تصفير الحالة أولاً
+                phase1.style.opacity = '0';
+                phase2.style.opacity = '0';
+                phase2.style.transform = 'scale(0.9)';
+                btn.style.opacity = '0';
+
+                // ظهور الجملة الأولى
+                setTimeout(() => {
+                    phase1.style.opacity = '1';
+                }, 800);
+
+                // اختفاء الجملة الأولى وظهور الجملة الثانية
+                setTimeout(() => {
+                    phase1.style.opacity = '0';
+                }, 2800);
+
+                setTimeout(() => {
+                    phase2.style.opacity = '1';
+                    phase2.style.transform = 'scale(1)';
+                    // جلب فراشات ترفرف وتطير بشكل عشوائي حول النص
+                    spawnLocalButterflies();
+                }, 3800);
+
+                // ظهور الزر بعد اكتمال النص
+                setTimeout(() => {
+                    btn.style.opacity = '1';
+                }, 5200);
+            }
+        }
+
+        // سباير كلاسيكي للفراشات في صفحة الأمنية الأجمل
+        function spawnLocalButterflies() {
+            for(let i=0; i<6; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div');
+                    b.className = 'butterfly-deco';
+                    b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 12c.5-2.5 2-4 4-4s3 1.5 3 3.5S17 16 12 18c-5-2-7-4.5-7-6.5S6 8 8 8s3.5 1.5 4 4z"/></svg>`;
+                    b.style.left = `${20 + Math.random() * 60}%`;
+                    b.style.top = `${30 + Math.random() * 40}%`;
+                    const container = document.getElementById('slide-12');
+                    if(container) {
+                        container.appendChild(b);
+                        setTimeout(() => b.style.opacity = '1', 50);
+                        
+                        // تحريك الفراشة للأعلى والاختفاء
+                        let x = 0, y = 0;
+                        const interval = setInterval(() => {
+                            y -= 2;
+                            x += Math.sin(y/10) * 2;
+                            b.style.transform = `translate(${x}px, ${y}px)`;
+                        }, 30);
+
+                        setTimeout(() => {
+                            clearInterval(interval);
+                            b.remove();
+                        }, 4000);
+                    }
+                }, i * 400);
+            }
+        }
+
+        // تشغيل نظام العد التنازلي التفاعلي المذهل
+        function startDynamicCountdown() {
+            const intro = document.getElementById('countdown-intro');
+            const dotsEl = document.getElementById('countdown-dots');
+            const numsEl = document.getElementById('countdown-numbers');
+            const loveEl = document.getElementById('love-final-reveal');
+            const btnStart = document.getElementById('btn-start-countdown');
+            const btnNext = document.getElementById('btn-countdown-next');
+
+            // 1. إخفاء الانترو والزر الرئيسي
+            intro.style.display = 'none';
+            btnStart.classList.add('hidden');
+
+            // 2. إظهار نقاط النبض للتشويق
+            dotsEl.classList.remove('hidden');
+
+            // 3. بدء تايمر العد التنازلي بعد ثانيتين من النبض
+            setTimeout(() => {
+                dotsEl.classList.add('hidden');
+                numsEl.classList.remove('hidden');
+
+                // الرقم 3
+                numsEl.innerText = "3";
+                numsEl.classList.add('countdown-num-animate');
+
+                // الرقم 2
+                setTimeout(() => {
+                    numsEl.classList.remove('countdown-num-animate');
+                    void numsEl.offsetWidth; // Force reflow
+                    numsEl.innerText = "2";
+                    numsEl.classList.add('countdown-num-animate');
+                }, 1000);
+
+                // الرقم 1
+                setTimeout(() => {
+                    numsEl.classList.remove('countdown-num-animate');
+                    void numsEl.offsetWidth; // Force reflow
+                    numsEl.innerText = "1";
+                    numsEl.classList.add('countdown-num-animate');
+                }, 2000);
+
+                // كشف الكلمة السحرية "أحبكِ" مع تفجير بتلات مذهل
+                setTimeout(() => {
+                    numsEl.classList.add('hidden');
+                    
+                    // توليد نافورة من القلوب والبريق الذهبي المكثف على الكانفاس
+                    triggerLoveExplosion();
+
+                    loveEl.classList.remove('hidden');
+                    
+                    // إظهار زر التالي لدخول صفحة النهاية
+                    setTimeout(() => {
+                        btnNext.classList.remove('hidden');
+                        btnNext.style.opacity = '1';
+                    }, 1000);
+
+                }, 3000);
+
+            }, 1800);
+        }
+
+        // إعادة ضبط شاشة التشويق لتجهيزها في حال أعادت الهدية
+        function resetCountdownScreen() {
+            document.getElementById('countdown-intro').style.display = 'block';
+            document.getElementById('btn-start-countdown').classList.remove('hidden');
+            document.getElementById('countdown-dots').classList.add('hidden');
+            document.getElementById('countdown-numbers').classList.add('hidden');
+            document.getElementById('love-final-reveal').classList.add('hidden');
+            document.getElementById('btn-countdown-next').classList.add('hidden');
+        }
+
+        // تفعيل دعم السحب بالإصبع على الشاشة (Swiping Gestures)
+        let touchStartY = 0;
+        let touchStartX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartY = e.changedTouches[0].screenY;
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', e => {
+            const touchEndY = e.changedTouches[0].screenY;
+            const touchEndX = e.changedTouches[0].screenX;
+            handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
+        }, false);
+
+        function handleSwipe(x1, y1, x2, y2) {
+            if (!isAppUnlocked) return; // تعطيل السحب بالكامل وشاشة القفل نشطة
+            
+            const diffX = x1 - x2;
+            const diffY = y1 - y2;
+
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        // سحب لليسار -> التالي
+                        // استثناء: قفل السحب أثناء المشاهد التفاعلية الخاصة بالعد التنازلي والذكريات وقفل السلايد الأول قبل كشف القمر
+                        if (currentSlideIdx === 0 && document.getElementById('intro-moon-reveal').classList.contains('hidden')) {
+                            return; // يمنع تجاوز سؤال القمر إلا بالضغط على نعم
+                        }
+                        if (currentSlideIdx === 12 && !document.getElementById('btn-start-countdown').classList.contains('hidden')) {
+                            return; 
+                        }
+                        if (currentSlideIdx === 5) {
+                            return; // يلزم استخدام الأزرار في صفحة الذكريات لاختيار القراءة أو التخطي
+                        }
+                        nextSlide();
+                    } else {
+                        // سحب لليمين -> السابق
+                        if (currentSlideIdx > 0) {
+                            goToSlide(currentSlideIdx - 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        // ==========================================
+        //  مؤثرات بصرية ساحرة (Magic Canvas Engine)
+        // ==========================================
+        const canvas = document.getElementById('magicCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        let canvasWidth, canvasHeight;
+
+        function resizeCanvas() {
+            canvasWidth = canvas.width = window.innerWidth;
+            canvasHeight = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // نوع الجسيمات: بتلة ورد، فراشة، نجمة لامعة، قلب رومانسي
+        class Particle {
+            constructor(x, y, type = null) {
+                this.x = x || Math.random() * canvasWidth;
+                this.y = y || (x ? y : -20); 
+                this.type = type || ['petal', 'star', 'heart', 'bokeh'][Math.floor(Math.random() * 4)];
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 1.2 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 1;
+                this.opacity = Math.random() * 0.6 + 0.3;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.02;
+                this.color = this.getRandomColor();
+            }
+
+            getRandomColor() {
+                const colors = [
+                    'rgba(255, 255, 255, opacity)',  // قلب أبيض فاخر
+                    'rgba(240, 98, 146, opacity)',  // وردي ناعم
+                    'rgba(186, 104, 200, opacity)', // بنفسجي هادئ
+                    'rgba(229, 169, 59, opacity)'   // ذهبي لامع
+                ];
+                let chosen = colors[Math.floor(Math.random() * colors.length)];
+                return chosen.replace('opacity', this.opacity);
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.5; 
+                this.angle += this.spin;
+
+                if (this.y > canvasHeight) {
+                    this.y = -10;
+                    this.x = Math.random() * canvasWidth;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+
+                if (this.type === 'petal') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(-this.size, -this.size, 0, -this.size * 2);
+                    ctx.quadraticCurveTo(this.size, -this.size, 0, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (this.type === 'star') {
+                    ctx.beginPath();
+                    for (let i = 0; i < 4; i++) {
+                        ctx.lineTo(0, -this.size);
+                        ctx.lineTo(this.size * 0.3, -this.size * 0.3);
+                        ctx.rotate(Math.PI / 2);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (this.type === 'heart') {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, 0, 0, this.size);
+                    ctx.bezierCurveTo(this.size, 0, this.size/2, -this.size/2, 0, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size * 1.5, 0, Math.PI * 2);
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // تهيئة الجزيئات المستمرة في الخلفية
+        const maxParticles = 60;
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle(null, Math.random() * canvasHeight));
+        }
+
+        // انفجار من البريق السحري عند الانتقال
+        function createSparkleExplosion() {
+            for (let i = 0; i < 40; i++) {
+                const p = new Particle(canvasWidth / 2 + (Math.random() - 0.5) * 100, canvasHeight / 2 + (Math.random() - 0.5) * 100, 'star');
+                p.speedY = (Math.random() - 0.5) * 15;
+                p.speedX = (Math.random() - 0.5) * 15;
+                p.size = Math.random() * 12 + 6;
+                particles.push(p);
+            }
+        }
+
+        // انفجار قلوب بري بخصائص إضافية فائقة لبوستر كلمة أحبكِ وعند الكشف عن القمر
+        function triggerLoveExplosion() {
+            for (let i = 0; i < 80; i++) {
+                const p = new Particle(canvasWidth / 2, canvasHeight / 2, 'heart');
+                p.speedY = (Math.random() - 0.5) * 22;
+                p.speedX = (Math.random() - 0.5) * 22;
+                p.size = Math.random() * 18 + 8;
+                p.opacity = 1;
+                particles.push(p);
+            }
+        }
+
+        // فلاش ضوئي خفيف على الشاشة بالكامل أثناء النقل السحري
+        function triggerLightFlash() {
+            const flash = document.createElement('div');
+            flash.style.position = 'absolute';
+            flash.style.top = '0';
+            flash.style.left = '0';
+            flash.style.width = '100%';
+            flash.style.height = '100%';
+            flash.style.background = 'white';
+            flash.style.opacity = '0.5';
+            flash.style.zIndex = '999';
+            flash.style.pointerEvents = 'none';
+            flash.style.transition = 'opacity 0.6s ease-out';
+            document.body.appendChild(flash);
+            setTimeout(() => {
+                flash.style.opacity = '0';
+            }, 50);
+            setTimeout(() => {
+                flash.remove();
+            }, 700);
+        }
+
+        // حلقة الرسم المستمرة 60FPS
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            
+            // تحديث ورسم الجزيئات
+            particles.forEach((p, idx) => {
+                p.update();
+                p.draw();
+                if (particles.length > maxParticles && p.y > canvasHeight) {
+                    particles.splice(idx, 1);
+                }
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+    </script>
+</body>
+</html>
